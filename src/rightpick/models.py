@@ -57,7 +57,8 @@ def _cosine(m: csr_matrix) -> Matrix:
     length = np.sqrt(np.asarray(m.multiply(m).sum(0)).ravel())
     both: Matrix = (m.T @ m).toarray()
     length[length == 0] = 1
-    return both / length / length[:, None]
+    cosine: Matrix = both / length / length[:, None]
+    return cosine
 
 
 def like_videos(log: Log, k: int) -> Scorer:
